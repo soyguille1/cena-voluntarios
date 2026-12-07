@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+*.tsbuildinfo
+.vercel
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Misc
+*.log
+*.html
+
+# Help folder (contains brand guides, logos, design files)
+/help/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

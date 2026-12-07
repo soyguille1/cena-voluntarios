@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --vida-deep: #00513C;
+  --vida-base: #026C4B;
+  --vida-accent: #2FB668;
+  --vida-dark: #003828;
+  --vida-white: #FFFFFF;
+  --vida-line: #1A7A5E;
+  --vida-muted: #7FABA0;
+  --vida-salmon: #F5C6CB;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-poppins), 'Poppins', sans-serif;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(255,255,255,0.04), transparent 40%),
+      var(--vida-deep);
+    color: var(--vida-white);
+    min-height: 100vh;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  .vida-bg-pattern {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: url('/logo-pattern.svg');
+    background-repeat: repeat;
+    background-size: 80px;
+    z-index: 0;
+  }
+
+  .vida-bg-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 600px 400px at 50% 20%, rgba(255,255,255,0.06), transparent 70%),
+      radial-gradient(ellipse 400px 300px at 80% 80%, rgba(47,182,104,0.04), transparent 60%);
+  }
+
+  .vida-panel {
+    background: var(--vida-dark);
+    border: 1px solid var(--vida-line);
+    border-radius: 14px;
+    padding: 28px;
+  }
+
+  .vida-eyebrow {
+    font-family: var(--font-poppins), 'Poppins', sans-serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 11px;
+    color: var(--vida-muted);
+    margin: 0 0 6px;
+    text-transform: uppercase;
+  }
+
+  .vida-input {
+    width: 100%;
+    background: var(--vida-base);
+    border: 1.5px solid var(--vida-line);
+    border-radius: 8px;
+    color: var(--vida-white);
+    padding: 13px 14px;
+    font-size: 15px;
+    font-family: var(--font-poppins), 'Poppins', sans-serif;
+    outline: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .vida-input::placeholder {
+    color: #6f9a89;
+  }
+
+  .vida-input:focus {
+    border-color: var(--vida-white);
+    background: #007A5A;
+  }
+
+  .vida-btn-primary {
+    font-family: var(--font-poppins), 'Poppins', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-size: 15px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 20px;
+    width: 100%;
+    background: var(--vida-white);
+    color: var(--vida-deep);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .vida-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+  }
+
+  .vida-btn-primary:disabled {
+    opacity: 0.6;
+    cursor: default;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .vida-btn-ghost {
+    font-family: var(--font-poppins), 'Poppins', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-size: 15px;
+    cursor: pointer;
+    border: 1.5px solid var(--vida-line);
+    border-radius: 8px;
+    padding: 14px 20px;
+    width: 100%;
+    background: transparent;
+    color: var(--vida-white);
+    transition: border-color 0.15s ease;
+  }
+
+  .vida-btn-ghost:hover {
+    border-color: var(--vida-white);
+  }
+
+  .vida-pill-btn {
+    font-family: var(--font-poppins), 'Poppins', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    background: transparent;
+    border: 1.5px solid var(--vida-line);
+    color: var(--vida-white);
+    padding: 8px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: border-color 0.15s ease;
+  }
+
+  .vida-pill-btn:hover {
+    border-color: var(--vida-white);
+  }
+
+  .vida-tab-btn {
+    font-family: var(--font-poppins), 'Poppins', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-size: 13px;
+    background: transparent;
+    color: var(--vida-muted);
+    border: 1.5px solid var(--vida-line);
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .vida-tab-btn.active {
+    background: var(--vida-white);
+    color: var(--vida-deep);
+    border-color: var(--vida-white);
+  }
+
+  .vida-msg {
+    margin-top: 14px;
+    font-size: 13.5px;
+    color: var(--vida-muted);
+    min-height: 18px;
+  }
+
+  .vida-msg.ok {
+    color: #BFE8D3;
+  }
+
+  .vida-msg.err {
+    color: #FFC9C9;
+  }
+
+  .vida-roster {
+    max-height: 320px;
+    overflow-y: auto;
+    margin-bottom: 6px;
+    border-radius: 8px;
+  }
+
+  .vida-roster::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .vida-roster::-webkit-scrollbar-thumb {
+    background: var(--vida-line);
+    border-radius: 4px;
+  }
+
+  .vida-winner-box {
+    margin-top: 18px;
+    border: 1.5px dashed var(--vida-white);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .vida-winner-box.show {
+    animation: vida-pop 0.35s ease;
+  }
+
+  @keyframes vida-pop {
+    from { transform: scale(0.92); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes slide-in {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .animate-slide-in {
+    animation: slide-in 0.3s ease;
+  }
+}
