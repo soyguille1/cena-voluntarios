@@ -57,6 +57,22 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "No hay participantes disponibles" }, { status: 400 });
     }
 
+    const { data: state, error: stateError } = await supabase
+      .from("draw_state")
+      .select("current_round")
+      .eq("id", 1)
+      .single();
+
+    if (stateError || !state) {
+      return NextResponse.json(
+        {
+          error: "No se pudo leer la ronda actual del sorteo.",
+          detail: stateError?.message || "Falta ejecutar supabase_migration_rondas.sql en Supabase.",
+        },
+        { status: 500 }
+      );
+    }
+
     const winner = candidates[Math.floor(Math.random() * candidates.length)];
 
     const { error: updateError } = await supabase
@@ -74,6 +90,7 @@ export async function POST(req: NextRequest) {
         phone: winner.phone,
         first_name: winner.first_name,
         last_name: winner.last_name,
+        round: state.current_round,
         drawn_at: new Date().toISOString(),
       },
     ]);

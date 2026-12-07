@@ -23,6 +23,7 @@ type Winner = {
   phone: string;
   first_name: string;
   last_name: string;
+  round: number;
   drawn_at: string;
 };
 
@@ -34,6 +35,7 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(false);
   const [participants, setParticipants] = useState<Participant[]>([]);
   const [winners, setWinners] = useState<Winner[]>([]);
+  const [currentRound, setCurrentRound] = useState(1);
   const [dataLoading, setDataLoading] = useState(false);
   const { addError } = useError();
 
@@ -60,6 +62,7 @@ export default function AdminPage() {
         } else {
           setParticipants(data.participants || []);
           setWinners(data.winners || []);
+          setCurrentRound(data.currentRound ?? 1);
         }
         setDataLoading(false);
       })
@@ -259,6 +262,7 @@ export default function AdminPage() {
               <DrawSystem
                 remaining={participants.filter((p) => !p.is_winner)}
                 winners={winners}
+                currentRound={currentRound}
                 onDrawDone={loadData}
               />
             </div>

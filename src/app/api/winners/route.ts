@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
   try {
     const { data, error } = await supabase
       .from("winners")
-      .select("phone, first_name, last_name, drawn_at")
+      .select("phone, first_name, last_name, round, drawn_at")
       .order("drawn_at", { ascending: false });
 
     if (error) {
